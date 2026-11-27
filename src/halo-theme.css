@@ -1,0 +1,49 @@
+/* Optional: light + dark design tokens. Components fall back to the light values without it. */
+:root {
+  --halo-accent: #6d5efc;
+  --halo-accent-fg: #ffffff;
+  --halo-accent-hover: color-mix(in oklab, var(--halo-accent) 88%, black);
+  --halo-accent-soft: color-mix(in oklab, var(--halo-accent) 14%, transparent);
+  --halo-bg: #ffffff;
+  --halo-surface: #ffffff;
+  --halo-surface-2: #f5f5f7;
+  --halo-fg: #18181b;
+  --halo-muted: #63636e;
+  --halo-border: #e3e3e8;
+  --halo-border-strong: #c9c9d1;
+  --halo-danger: #dc2626;
+  --halo-success: #15803d;
+  --halo-overlay: rgb(10 10 15 / 0.45);
+  --halo-ring: 0 0 0 2px var(--halo-bg), 0 0 0 4px var(--halo-accent);
+  --halo-radius: 10px;
+  --halo-radius-sm: 7px;
+  --halo-shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 8px 24px -6px rgb(0 0 0 / 0.16);
+  --halo-font: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --halo-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --halo-accent: #8b80ff;
+    --halo-accent-fg: #0d0b1f;
+    --halo-accent-hover: color-mix(in oklab, var(--halo-accent) 85%, white);
+    --halo-bg: #0e0e11;
+    --halo-surface: #17171c;
+    --halo-surface-2: #1f1f26;
+    --halo-fg: #ededf1;
+    --halo-muted: #9d9daa;
+    --halo-border: #2a2a33;
+    --halo-border-strong: #3b3b47;
+    --halo-danger: #f87171;
+    --halo-success: #4ade80;
+    --halo-overlay: rgb(0 0 0 / 0.6);
+    --halo-shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -8px rgb(0 0 0 / 0.7);
+  }
+}
+:root[data-theme="dark"] {
+  --halo-accent: #8b80ff;
+  --halo-accent-fg: #0d0b1f;
+  --halo-accent-hover: color-mix(in oklab, var(--halo-accent) 85%, white);
+  --halo-bg: #0e0e11;
+  --halo-surface: #17171c;
+  --halo-surface-2: #1f1f26;

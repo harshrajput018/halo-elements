@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Halo Elements</title>
+    <meta name="description" content="Accessible, framework-agnostic Web Components built with Lit on the WAI-ARIA patterns." />
+    <link rel="stylesheet" href="../src/halo-theme.css" />
+    <style>
+      :root { color-scheme: light dark; }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--halo-bg);
+        color: var(--halo-fg);
+        font: 15px/1.6 var(--halo-font);
+      }
+      main { max-width: 880px; margin: 0 auto; padding: 48px 16px 96px; }
+      header { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
+      h1 { margin: 0; font-size: 2rem; letter-spacing: -0.02em; }
+      .lede { margin: 6px 0 0; color: var(--halo-muted); max-width: 60ch; }
+      .badges { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+      .badge { font-size: 12px; padding: 3px 9px; border-radius: 999px; background: var(--halo-surface-2); color: var(--halo-muted); border: 1px solid var(--halo-border); }
+      section { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--halo-border); }
+      h2 { margin: 0 0 4px; font-size: 1.15rem; }
+      .why { margin: 0 0 16px; color: var(--halo-muted); font-size: 14px; max-width: 70ch; }
+      .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+      .stack { display: grid; gap: 14px; max-width: 420px; }
+      code { font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--halo-surface-2); padding: 1px 5px; border-radius: 5px; }
+      .log { margin-top: 12px; font: 13px ui-monospace, Menlo, monospace; color: var(--halo-muted); min-height: 1.4em; }
+      a { color: var(--halo-accent); }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <h1>Halo Elements</h1>
+          <p class="lede">
+            Accessible Web Components built with Lit on the WAI-ARIA Authoring Practices. One set of
+            <code>&lt;halo-*&gt;</code> tags that works in React, Vue, Angular, Svelte or plain HTML.
+          </p>
+          <div class="badges">
+            <span class="badge">Lit 3</span>
+            <span class="badge">Form-associated (ElementInternals)</span>
+            <span class="badge">Native &lt;dialog&gt; + Popover API</span>
+            <span class="badge">Tested in Chromium, Firefox, WebKit</span>
+            <span class="badge">axe-core clean</span>
+          </div>
+        </div>
+        <halo-switch id="theme">Dark mode</halo-switch>
+      </header>
+
+      <section>
+        <h2>Button</h2>
+        <p class="why">A form-associated custom element: <code>type="submit"</code> submits the surrounding form even though the real <code>&lt;button&gt;</code> is in shadow DOM. Loading keeps focus but ignores clicks.</p>
+        <div class="row">
+          <halo-button>Solid</halo-button>
+          <halo-button variant="soft">Soft</halo-button>
+          <halo-button variant="outline">Outline</halo-button>
+          <halo-button variant="ghost">Ghost</halo-button>
+          <halo-button variant="danger">Danger</halo-button>
+          <halo-button id="load" loading>Saving</halo-button>
+        </div>
+      </section>
+
+      <section>
+        <h2>Form controls</h2>
+        <p class="why">Each control keeps its native input, label, hint and error in one shadow root so id references stay valid, and reports value and validity to the outer <code>&lt;form&gt;</code>. Submit the empty form to see it.</p>
+        <form id="signup" class="stack" novalidate>
+          <halo-text-field name="email" label="Work email" type="email" hint="We never share it." required></halo-text-field>
+          <halo-combobox
+            name="country"
+            label="Country"
+            placeholder="Start typing…"
+            hint="Arrows to move, Enter to pick, Esc twice to clear."
+            required
+          ></halo-combobox>
+          <halo-checkbox name="terms" required>I accept the terms</halo-checkbox>
+          <halo-switch name="news">Product updates<span slot="description">About one email a month.</span></halo-switch>
+          <div class="row">
+            <halo-button type="submit">Create account</halo-button>
+            <halo-button type="reset" variant="ghost">Reset</halo-button>
+          </div>
+        </form>
+        <div class="log" id="form-log" aria-live="polite"></div>
+      </section>
+
+      <section>
+        <h2>Tabs</h2>
+        <p class="why">Roving tabindex, arrow keys, Home/End, disabled tabs skipped. Tab and panel hosts carry their own roles and ids in light DOM, so <code>aria-controls</code> resolves.</p>
+        <halo-tabs label="Project settings">
+          <halo-tab value="general">General</halo-tab>
+          <halo-tab value="members">Members</halo-tab>
+          <halo-tab value="billing" disabled>Billing</halo-tab>
+          <halo-tab value="danger">Danger zone</halo-tab>
+          <halo-tab-panel value="general">Name, slug and default branch.</halo-tab-panel>
+          <halo-tab-panel value="members">Invite people and manage roles.</halo-tab-panel>
+          <halo-tab-panel value="billing">Billing is managed by your organisation.</halo-tab-panel>
+          <halo-tab-panel value="danger">Transfer or delete this project.</halo-tab-panel>
+        </halo-tabs>
+      </section>
+
+      <section>
+        <h2>Menu, Tooltip, Dialog, Toast</h2>
+        <p class="why">The menu and tooltip render in the top layer with the Popover API. The dialog is a native <code>&lt;dialog&gt;</code> with <code>showModal()</code>. The tooltip on the icon button reaches the button inside its shadow root through ARIA element reflection.</p>
+        <div class="row">
+          <halo-menu id="menu">
+            <halo-button slot="trigger" variant="outline">Actions ▾</halo-button>
+            <halo-menu-item value="rename">Rename<span slot="shortcut">F2</span></halo-menu-item>
+            <halo-menu-item value="duplicate">Duplicate<span slot="shortcut">⌘D</span></halo-menu-item>
+            <halo-menu-item value="archive" disabled>Archive</halo-menu-item>
+            <halo-menu-separator></halo-menu-separator>
+            <halo-menu-item value="delete" danger>Delete…</halo-menu-item>
+          </halo-menu>
+          <halo-tooltip content="Copy a share link">
+            <halo-button variant="ghost" label="Copy link">🔗</halo-button>
+          </halo-tooltip>
+          <halo-button variant="soft" id="toast-ok">Show success toast</halo-button>
+          <halo-button variant="outline" id="toast-err">Show error toast</halo-button>
+        </div>
+        <div class="log" id="menu-log" aria-live="polite"></div>
+      </section>
+
+      <halo-dialog id="confirm" heading="Delete this project?" description="This removes the project and its history. It cannot be undone." alert size="sm">
+        <halo-button slot="footer" variant="ghost" id="cancel" autofocus>Cancel</halo-button>
+        <halo-button slot="footer" variant="danger" id="really">Delete project</halo-button>
+      </halo-dialog>
+      <halo-toaster></halo-toaster>
+
+      <section>
+        <p class="why">
+          Source and tests: <a href="https://github.com/harshrajput018/halo-elements">github.com/harshrajput018/halo-elements</a>.
+          The React version of the same patterns: <a href="https://halo-ui-ruby.vercel.app">Halo UI</a>.
+        </p>
+      </section>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

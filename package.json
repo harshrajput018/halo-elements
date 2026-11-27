@@ -1,0 +1,56 @@
+{
+  "name": "halo-elements",
+  "version": "0.1.0",
+  "description": "Accessible, framework-agnostic Web Components built with Lit on the WAI-ARIA patterns. Works in React, Vue, Angular, Svelte or plain HTML.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Harsh Rajput",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/harshrajput018/halo-elements.git"
+  },
+  "keywords": [
+    "web-components",
+    "lit",
+    "accessibility",
+    "a11y",
+    "wai-aria",
+    "custom-elements",
+    "design-system"
+  ],
+  "main": "./dist/halo-elements.js",
+  "module": "./dist/halo-elements.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/halo-elements.js"
+    },
+    "./halo-theme.css": "./dist/halo-theme.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "customElements": "custom-elements.json",
+  "sideEffects": true,
+  "scripts": {
+    "dev": "vite demo",
+    "build": "vite build && tsc -p tsconfig.build.json && cp src/halo-theme.css dist/",
+    "build:demo": "vite build demo --outDir ../dist-demo --emptyOutDir",
+    "test": "wtr",
+    "typecheck": "tsc --noEmit",
+    "size": "node scripts/size.js"
+  },
+  "dependencies": {
+    "lit": "^3.3.0"
+  },
+  "devDependencies": {
+    "@open-wc/testing": "^4.0.0",
+    "@types/mocha": "10.0.10",
+    "@web/dev-server-esbuild": "^1.0.4",
+    "@web/test-runner": "^0.20.2",
+    "@web/test-runner-playwright": "^0.11.1",
+    "typescript": "5.8.3",
+    "vite": "6.3.5"
+  }
+}
