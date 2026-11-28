@@ -1,5 +1,7 @@
 # Halo Elements
 
+[![test](https://github.com/harshrajput018/halo-elements/actions/workflows/test.yml/badge.svg)](https://github.com/harshrajput018/halo-elements/actions/workflows/test.yml)
+
 Accessible, framework-agnostic **Web Components** built with [Lit](https://lit.dev) on the
 [WAI-ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/). One set of `<halo-*>` tags that works
 in React, Vue, Angular, Svelte or plain HTML.
